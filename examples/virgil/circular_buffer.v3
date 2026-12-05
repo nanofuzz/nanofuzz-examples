@@ -16,11 +16,11 @@ def test_circular_buffer(capacity: int, operations: Array<(string, int)>) -> boo
         var op = operations[i].0;
         var val = operations[i].1;
 
-        if (op == "push") {
+        if (str_eq(op, "push")) {
             cb.push(val);
-        } else if (op == "pop") {
+        } else if (str_eq(op, "pop")) {
             cb.pop();
-        } else if (op == "clear") {
+        } else if (str_eq(op, "clear")) {
             cb.clear();
         }
     }
@@ -33,11 +33,27 @@ def test_circular_buffer(capacity: int, operations: Array<(string, int)>) -> boo
 // @param prng pseudo-random number generator callable returning floats in [0.0, 1.0)
 // @return tuple of (capacity, operations array)
 def test_circular_bufferGenerator(prng: () -> float) -> (int, Array<(string, int)>) {
-    var cap = 4;
-    var ops = Array<(string, int)>.new(2);
-    ops[0] = ("push", 10);
-    ops[1] = ("pop", 0);
+    var cap = int.truncf(prng() * 8.0f) + 1;
+    var opCount = int.truncf(prng() * 10.0f) + 1;
+    var opNames = ["push", "pop", "peek", "clear"];
+    var ops = Array<(string, int)>.new(opCount);
+    for (i = 0; i < opCount; i++) {
+        var opIdx = int.truncf(prng() * 4.0f) % 4;
+        var val = int.truncf(prng() * 100.0f);
+        ops[i] = (opNames[opIdx], val);
+    }
     return (cap, ops);
+}
+
+// Compares two strings for byte-wise content equality.
+def str_eq(a: string, b: string) -> bool {
+    if (a == b) return true;
+    if (a == null || b == null) return false;
+    if (a.length != b.length) return false;
+    for (i = 0; i < a.length; i++) {
+        if (a[i] != b[i]) return false;
+    }
+    return true;
 }
 
 // Fixed-size FIFO circular buffer class.

@@ -14,9 +14,9 @@ def test_min_stack(operations: Array<(string, int)>) -> bool {
         var op = operations[i].0;
         var val = operations[i].1;
 
-        if (op == "push") {
+        if (str_eq(op, "push")) {
             ms.push(val);
-        } else if (op == "pop") {
+        } else if (str_eq(op, "pop")) {
             ms.pop();
         }
     }
@@ -29,10 +29,26 @@ def test_min_stack(operations: Array<(string, int)>) -> bool {
 // @param prng pseudo-random number generator callable returning floats in [0.0, 1.0)
 // @return array of ("push" | "pop", value) operations
 def test_min_stackGenerator(prng: () -> float) -> Array<(string, int)> {
-    var ops = Array<(string, int)>.new(2);
-    ops[0] = ("push", 42);
-    ops[1] = ("pop", 0);
+    var opCount = int.truncf(prng() * 10.0f) + 1;
+    var opNames = ["push", "pop"];
+    var ops = Array<(string, int)>.new(opCount);
+    for (i = 0; i < opCount; i++) {
+        var opIdx = int.truncf(prng() * 2.0f) % 2;
+        var val = int.truncf(prng() * 200.0f) - 100;
+        ops[i] = (opNames[opIdx], val);
+    }
     return ops;
+}
+
+// Compares two strings for byte-wise content equality.
+def str_eq(a: string, b: string) -> bool {
+    if (a == b) return true;
+    if (a == null || b == null) return false;
+    if (a.length != b.length) return false;
+    for (i = 0; i < a.length; i++) {
+        if (a[i] != b[i]) return false;
+    }
+    return true;
 }
 
 // Stack tracking the minimum element alongside primary values.

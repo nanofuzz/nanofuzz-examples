@@ -17,13 +17,42 @@ def test_lru_cache(capacity: int, operations: Array<(string, int, int)>) -> bool
         var k = operations[i].1;
         var v = operations[i].2;
 
-        if (op == "put") {
+        if (str_eq(op, "put")) {
             cache.put(k, v);
-        } else if (op == "get") {
+        } else if (str_eq(op, "get")) {
             cache.get(k);
         }
     }
 
+    return true;
+}
+
+// User-provided input generator producing realistic LRU cache operation sequences.
+//
+// @param prng pseudo-random number generator callable returning floats in [0.0, 1.0)
+// @return tuple of (capacity, operations array)
+def test_lru_cacheGenerator(prng: () -> float) -> (int, Array<(string, int, int)>) {
+    var cap = int.truncf(prng() * 4.0f) + 1;
+    var opCount = int.truncf(prng() * 10.0f) + 1;
+    var opNames = ["put", "get"];
+    var ops = Array<(string, int, int)>.new(opCount);
+    for (i = 0; i < opCount; i++) {
+        var opIdx = int.truncf(prng() * 2.0f) % 2;
+        var key = int.truncf(prng() * 10.0f);
+        var val = int.truncf(prng() * 100.0f);
+        ops[i] = (opNames[opIdx], key, val);
+    }
+    return (cap, ops);
+}
+
+// Compares two strings for byte-wise content equality.
+def str_eq(a: string, b: string) -> bool {
+    if (a == b) return true;
+    if (a == null || b == null) return false;
+    if (a.length != b.length) return false;
+    for (i = 0; i < a.length; i++) {
+        if (a[i] != b[i]) return false;
+    }
     return true;
 }
 

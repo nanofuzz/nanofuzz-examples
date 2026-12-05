@@ -16,7 +16,7 @@ A set of buggy example programs for playing with [NaNofuzz](https://github.com/n
 
 Several of the example programs have bugs that may be detected using NaNofuzz' heuristic validator.
 Other examples (e.g., roman, lcm, identitymatrix, modinv, normd) require human or property validators to identify some of the bugs.
-Input transformers with `assume()` and custom input generators are demonstrated in the expression parser examples (`examples/typescript/expressionparser.ts`, `examples/python/expression_parser.py`, `examples/rust/expression_parser.rs`, `examples/java/ExpressionParser.java`, and `examples/oxcaml/expression_parser.ml`).
+Input transformers with `assume()` and custom input generators are demonstrated in the expression parser examples (`examples/typescript/expressionparser.ts`, `examples/python/expression_parser.py`, `examples/rust/expression_parser.rs`, `examples/java/ExpressionParser.java`, `examples/oxcaml/expression_parser.ml`, and `examples/virgil/expression_parser.v3`).
 
 ## Setup
 

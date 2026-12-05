@@ -63,6 +63,15 @@ const JAVA_TARGETS = [
   "examples/java/MinStack.java::testMinStack",
 ];
 
+const VIRGIL_TARGETS = [
+  "examples/virgil/circular_buffer.v3::test_circular_buffer",
+  "examples/virgil/expression_parser.v3::evaluate_expression",
+  "examples/virgil/identity_matrix.v3::identity",
+  "examples/virgil/levenshtein.v3::levenshtein",
+  "examples/virgil/lru_cache.v3::test_lru_cache",
+  "examples/virgil/min_stack.v3::test_min_stack",
+];
+
 const TUTORIAL_TARGETS = ["tutorial/tutorial.ts::findMedianSortedArrays"];
 
 describe("NaNofuzz CLI smoke tests", () => {
@@ -95,6 +104,16 @@ describe("NaNofuzz CLI smoke tests", () => {
   describe("OxCaml examples", () => {
     const isWindows = process.platform === "win32";
     (isWindows ? it.skip.each : it.each)(OXCAML_TARGETS)(
+      "tests %s",
+      (target) => {
+        runAndAssertTarget(target);
+      },
+    );
+  });
+
+  describe("Virgil examples", () => {
+    const isWindows = process.platform === "win32";
+    (isWindows ? it.skip.each : it.each)(VIRGIL_TARGETS)(
       "tests %s",
       (target) => {
         runAndAssertTarget(target);
