@@ -1,3 +1,4 @@
+/// <reference types="jest" />
 import { spawnSync } from "child_process";
 
 const TS_TARGETS = [
@@ -143,7 +144,7 @@ function runAndAssertTarget(target: string): void {
 
   const output = `${res.stdout ?? ""}\n${res.stderr ?? ""}`;
 
-  if (![0, 1].includes(res.status ?? -1)) {
+  if (res.status === null || ![0, 1].includes(res.status)) {
     throw new Error(
       `CLI run failed for ${target} with exit code ${res.status}.\nOutput:\n${output}`,
     );
