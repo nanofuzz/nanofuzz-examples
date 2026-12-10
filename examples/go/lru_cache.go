@@ -3,7 +3,7 @@ package goexamples
 import (
 	"strings"
 
-	runtime "github.com/nanofuzz/nanofuzz-runtime/go"
+	runtime "github.com/nanofuzz/runtime"
 )
 
 // TestLRUCache is a test harness verifying that LRUCache maintains all invariants across operations.
@@ -112,7 +112,7 @@ func TestLRUCache(capacity int, operations []LRUOp) bool {
 //   - prng: Seeded pseudo-random number generator function returning [0, 1)
 //
 // Returns a cache capacity and a slice of LRU operations.
-func TestLRUCacheGenerator(prng func() float64) (int, []LRUOp) {
+func TestLRUCacheGenerator(prng func() float64) (int, []LRUOp, bool) {
 	runtime.Assume(prng != nil)
 	cap := int(prng()*4.0) + 1
 	opCount := int(prng()*10.0) + 1
@@ -128,7 +128,7 @@ func TestLRUCacheGenerator(prng func() float64) (int, []LRUOp) {
 			Val: int(prng() * 100.0),
 		}
 	}
-	return cap, ops
+	return cap, ops, true
 }
 
 // LRUCache is a Least-Recently-Used (LRU) Key-Value Cache with fixed capacity.

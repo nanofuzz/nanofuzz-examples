@@ -3,7 +3,7 @@ package goexamples
 import (
 	"strings"
 
-	runtime "github.com/nanofuzz/nanofuzz-runtime/go"
+	runtime "github.com/nanofuzz/runtime"
 )
 
 // TestCircularBuffer is a test harness verifying that CircularBuffer maintains all invariants across operations.
@@ -95,7 +95,7 @@ func TestCircularBuffer(capacity int, operations []Op) bool {
 //   - prng: Seeded pseudo-random number generator function returning [0, 1)
 //
 // Returns an initial buffer capacity and a sequence of operations.
-func TestCircularBufferGenerator(prng func() float64) (int, []Op) {
+func TestCircularBufferGenerator(prng func() float64) (int, []Op, bool) {
 	runtime.Assume(prng != nil)
 	cap := int(prng()*8.0) + 1
 	opCount := int(prng()*10.0) + 1
@@ -108,7 +108,7 @@ func TestCircularBufferGenerator(prng func() float64) (int, []Op) {
 			Val: int(prng() * 100.0),
 		}
 	}
-	return cap, ops
+	return cap, ops, true
 }
 
 // CircularBuffer is a fixed-capacity circular FIFO buffer (ring buffer).
