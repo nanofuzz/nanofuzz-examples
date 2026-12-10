@@ -16,7 +16,7 @@ import (
 	"strconv"
 	"strings"
 
-	runtime "github.com/nanofuzz/nanofuzz-runtime/go"
+	runtime "github.com/nanofuzz/runtime"
 )
 
 // EvaluateExpression parses and evaluates an arithmetic expression string following standard operator precedence.
@@ -41,9 +41,9 @@ func EvaluateExpression(expr string) float64 {
 //   - prng: Seeded pseudo-random number generator function returning [0, 1)
 //
 // Returns a randomly generated arithmetic expression string adhering to the grammar.
-func EvaluateExpressionGenerator(prng func() float64) string {
+func EvaluateExpressionGenerator(prng func() float64) (string, bool) {
 	runtime.Assume(prng != nil)
-	return generateRandomExpr(prng, 0, 4)
+	return generateRandomExpr(prng, 0, 4), true
 }
 
 // EvaluateExpressionTransformer skips syntactically invalid expressions using assume.

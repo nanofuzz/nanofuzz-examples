@@ -1,7 +1,7 @@
 package goexamples
 
 import (
-	runtime "github.com/nanofuzz/nanofuzz-runtime/go"
+	runtime "github.com/nanofuzz/runtime"
 )
 
 // Identity returns an identity matrix of n x n size.
@@ -43,12 +43,11 @@ func Identity(n int) [][]int {
 //   - r: Execution result containing inputs and outputs
 //
 // Returns Pass if the matrix is an identity matrix, Fail otherwise.
-func IdentityValidator(r *runtime.FuzzTestResult) runtime.ValidatorResult {
-	out := r.GetOut()
-	if out == nil {
+func IdentityValidator(r runtime.FuzzTestResult) runtime.ValidatorResult {
+	if r.Out == nil {
 		return runtime.Fail
 	}
-	matrix, ok := out.([][]int)
+	matrix, ok := r.Out.([][]int)
 	if !ok {
 		return runtime.Fail
 	}

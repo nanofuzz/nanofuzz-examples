@@ -3,7 +3,7 @@ package goexamples
 import (
 	"strings"
 
-	runtime "github.com/nanofuzz/nanofuzz-runtime/go"
+	runtime "github.com/nanofuzz/runtime"
 )
 
 // TestMinStack is a test harness verifying that MinStack maintains all invariants across operations.
@@ -103,7 +103,7 @@ func TestMinStack(operations []StackOp) bool {
 //   - prng: Seeded pseudo-random number generator function returning [0, 1)
 //
 // Returns a slice of stack operations.
-func TestMinStackGenerator(prng func() float64) []StackOp {
+func TestMinStackGenerator(prng func() float64) ([]StackOp, bool) {
 	runtime.Assume(prng != nil)
 	opCount := int(prng()*10.0) + 1
 	opNames := []string{"push", "pop", "top", "min", "clear"}
@@ -115,7 +115,7 @@ func TestMinStackGenerator(prng func() float64) []StackOp {
 			Val: int(prng()*200.0) - 100,
 		}
 	}
-	return ops
+	return ops, true
 }
 
 // MinStack is a LIFO stack supporting O(1) push, pop, top, and get_min operations.
