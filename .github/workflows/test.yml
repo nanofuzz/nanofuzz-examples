@@ -60,6 +60,11 @@ jobs:
         with:
           maven-version: "3.9.6"
 
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
       - name: Install OCaml
         if: runner.os != 'Windows'
         uses: ocaml/setup-ocaml@v3
@@ -70,7 +75,7 @@ jobs:
         if: runner.os != 'Windows'
         run: |
           opam install dune yojson msgpck ounit2 -y
-          opam pin add nanofuzz_runtime https://github.com/nanofuzz/nanofuzz/releases/download/v0.4.1/nanofuzz_runtime-0.4.1.tar.gz -y
+          opam pin add nanofuzz_runtime https://github.com/nanofuzz/nanofuzz/releases/download/v0.4.2/nanofuzz_runtime-0.4.2.tar.gz -y
 
       - name: Add OCaml switch to GITHUB_PATH
         if: runner.os != 'Windows'
@@ -97,6 +102,9 @@ jobs:
       - name: OCaml tests
         if: runner.os != 'Windows'
         run: dune runtest
+
+      - name: Go tests
+        run: go test ./tests/go/...
 
       - name: CLI smoke tests
         run: yarn test:cli
