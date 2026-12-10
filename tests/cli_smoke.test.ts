@@ -1,4 +1,6 @@
+/// <reference types="jest" />
 import { spawnSync } from "child_process";
+import { describe, expect, it, jest } from "@jest/globals";
 
 const TS_TARGETS = [
   "examples/typescript/circularbuffer.ts::testCircularBuffer",
@@ -63,6 +65,24 @@ const JAVA_TARGETS = [
   "examples/java/MinStack.java::testMinStack",
 ];
 
+const VIRGIL_TARGETS = [
+  "examples/virgil/circular_buffer.v3::test_circular_buffer",
+  "examples/virgil/expression_parser.v3::evaluate_expression",
+  "examples/virgil/identity_matrix.v3::identity",
+  "examples/virgil/levenshtein.v3::levenshtein",
+  "examples/virgil/lru_cache.v3::test_lru_cache",
+  "examples/virgil/min_stack.v3::test_min_stack",
+];
+
+const GO_TARGETS = [
+  "examples/go/circular_buffer.go::TestCircularBuffer",
+  "examples/go/expression_parser.go::EvaluateExpression",
+  "examples/go/identity_matrix.go::Identity",
+  "examples/go/levenshtein.go::Levenshtein",
+  "examples/go/lru_cache.go::TestLRUCache",
+  "examples/go/min_stack.go::TestMinStack",
+];
+
 const TUTORIAL_TARGETS = ["tutorial/tutorial.ts::findMedianSortedArrays"];
 
 describe("NaNofuzz CLI smoke tests", () => {
@@ -102,6 +122,22 @@ describe("NaNofuzz CLI smoke tests", () => {
     );
   });
 
+  describe("Virgil examples", () => {
+    const isWindows = process.platform === "win32";
+    (isWindows ? it.skip.each : it.each)(VIRGIL_TARGETS)(
+      "tests %s",
+      (target) => {
+        runAndAssertTarget(target);
+      },
+    );
+  });
+
+  describe("Go examples", () => {
+    it.each(GO_TARGETS)("tests %s", (target) => {
+      runAndAssertTarget(target);
+    });
+  });
+
   describe("Tutorial examples", () => {
     it.each(TUTORIAL_TARGETS)("tests %s", (target) => {
       runAndAssertTarget(target);
@@ -124,7 +160,7 @@ function runAndAssertTarget(target: string): void {
 
   const output = `${res.stdout ?? ""}\n${res.stderr ?? ""}`;
 
-  if (![0, 1].includes(res.status ?? -1)) {
+  if (res.status === null || ![0, 1].includes(res.status)) {
     throw new Error(
       `CLI run failed for ${target} with exit code ${res.status}.\nOutput:\n${output}`,
     );
@@ -132,7 +168,7 @@ function runAndAssertTarget(target: string): void {
 
   // Exit code 0: all generated tests passed
   // Exit code 1: tests ran and bug(s) detected (expected for buggy examples)
-  expect([0, 1]).toContain(res.status);
+  expect([0, 1] as (number | null)[]).toContain(res.status);
 
   // Verify target was recognized
   const [filePath, fnName] = target.split("::");

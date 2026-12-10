@@ -677,29 +677,30 @@
     zod "^3.25 || ^4.0"
     zod-to-json-schema "^3.25.1"
 
-"@nanofuzz/cli@^0.4.1":
-  version "0.4.1"
-  resolved "https://registry.yarnpkg.com/@nanofuzz/cli/-/cli-0.4.1.tgz#23c53ec7163bc1ef89287eda1148b626aa5240c7"
-  integrity sha512-nQJRW57wN3CyImgf+mw6RiHCDhqHw8EFMqIFTyi6M3TzZRYMjBCZGCVuS/OKlByv4CQhKs5r8bWcotqyjTmWiA==
+"@nanofuzz/cli@^0.4.2":
+  version "0.4.2"
+  resolved "https://registry.yarnpkg.com/@nanofuzz/cli/-/cli-0.4.2.tgz#6659d2dfe5211307b20d49d45d444a449830a191"
+  integrity sha512-VAQYlWBzFMqHITDplXTiQxqAlvrvTgJ4iEA/zj6l0QpEVUF9V/f0a1Hea+iJslMEF41ZMeCtjbezTdd5EMTUkw==
   dependencies:
     "@modelcontextprotocol/sdk" "^1.32.2"
-    "@nanofuzz/runtime" "^0.4.1"
+    "@nanofuzz/runtime" "^0.4.2"
     "@vscode/codicons" "^0.0.46-37"
     "@vscode/webview-ui-toolkit" "^1.2.2"
     pidusage "^4.0.1"
+    tree-sitter-go "^0.25.0"
     tree-sitter-java "^0.23.5"
     tree-sitter-ocaml "^0.24.2"
     tree-sitter-python "^0.25.0"
-    tree-sitter-rust "^0.23.2"
+    tree-sitter-rust "^0.24.0"
     tree-sitter-typescript "^0.23.2"
     typescript "5.9.2"
     undici "^7.30.0"
-    web-tree-sitter "^0.26.11"
+    web-tree-sitter "^0.27.2"
 
-"@nanofuzz/runtime@0.4.1", "@nanofuzz/runtime@^0.4.1":
-  version "0.4.1"
-  resolved "https://registry.yarnpkg.com/@nanofuzz/runtime/-/runtime-0.4.1.tgz#36e067b7d1464def28142ae946edf6c1b82294dc"
-  integrity sha512-HCecZEqfXM5V8OBsSGhbV4whCEDIuU7oYgE7LOhjkZGaSAz1cpcc4DA76P6d0Peb64wYBelSguORhA3XKVOIfg==
+"@nanofuzz/runtime@0.4.2", "@nanofuzz/runtime@^0.4.2":
+  version "0.4.2"
+  resolved "https://registry.yarnpkg.com/@nanofuzz/runtime/-/runtime-0.4.2.tgz#a5264e39da1300a06aa9896550f3afff78594689"
+  integrity sha512-joDr7xUO9AgnLpCpVttbVcXbADhOCSGy0VsFYC8/ubxOPu9kOg776+SD8N1Rdp+0yrQ+7F37kEFCoPr8TV9VMw==
 
 "@napi-rs/wasm-runtime@^0.2.11":
   version "0.2.12"
@@ -2408,7 +2409,7 @@ neo-async@^2.6.2:
   resolved "https://registry.yarnpkg.com/neo-async/-/neo-async-2.6.2.tgz#b4aafb93e3aeb2d8174ca53cf163ab7d7308305f"
   integrity sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==
 
-node-addon-api@^8.2.2, node-addon-api@^8.3.0, node-addon-api@^8.5.0:
+node-addon-api@^8.2.2, node-addon-api@^8.3.0, node-addon-api@^8.3.1, node-addon-api@^8.5.0:
   version "8.9.2"
   resolved "https://registry.yarnpkg.com/node-addon-api/-/node-addon-api-8.9.2.tgz#db7ac94a13ffd9b55e6cb04584bd5ef8e1d74b18"
   integrity sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg==
@@ -2817,16 +2818,7 @@ string-length@^4.0.2:
     char-regex "^1.0.2"
     strip-ansi "^6.0.0"
 
-"string-width-cjs@npm:string-width@^4.2.0":
-  version "4.2.3"
-  resolved "https://registry.yarnpkg.com/string-width/-/string-width-4.2.3.tgz#269c7117d27b05ad2e536830a8ec895ef9c6d010"
-  integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
-  dependencies:
-    emoji-regex "^8.0.0"
-    is-fullwidth-code-point "^3.0.0"
-    strip-ansi "^6.0.1"
-
-string-width@^4.1.0, string-width@^4.2.0, string-width@^4.2.3:
+"string-width-cjs@npm:string-width@^4.2.0", string-width@^4.1.0, string-width@^4.2.0, string-width@^4.2.3:
   version "4.2.3"
   resolved "https://registry.yarnpkg.com/string-width/-/string-width-4.2.3.tgz#269c7117d27b05ad2e536830a8ec895ef9c6d010"
   integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
@@ -2844,14 +2836,7 @@ string-width@^5.0.1, string-width@^5.1.2:
     emoji-regex "^9.2.2"
     strip-ansi "^7.0.1"
 
-"strip-ansi-cjs@npm:strip-ansi@^6.0.1":
-  version "6.0.1"
-  resolved "https://registry.yarnpkg.com/strip-ansi/-/strip-ansi-6.0.1.tgz#9e26c63d30f53443e9489495b2105d37b67a85d9"
-  integrity sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
-  dependencies:
-    ansi-regex "^5.0.1"
-
-strip-ansi@^6.0.0, strip-ansi@^6.0.1:
+"strip-ansi-cjs@npm:strip-ansi@^6.0.1", strip-ansi@^6.0.0, strip-ansi@^6.0.1:
   version "6.0.1"
   resolved "https://registry.yarnpkg.com/strip-ansi/-/strip-ansi-6.0.1.tgz#9e26c63d30f53443e9489495b2105d37b67a85d9"
   integrity sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
@@ -2932,6 +2917,14 @@ toidentifier@~1.0.1:
   resolved "https://registry.yarnpkg.com/toidentifier/-/toidentifier-1.0.1.tgz#3be34321a88a820ed1bd80dfaa33e479fbb8dd35"
   integrity sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==
 
+tree-sitter-go@^0.25.0:
+  version "0.25.0"
+  resolved "https://registry.yarnpkg.com/tree-sitter-go/-/tree-sitter-go-0.25.0.tgz#ebd6653c43b0146c3c6fe354e1b99963534c8ee0"
+  integrity sha512-APBc/Dq3xz/e35Xpkhb1blu5UgW+2E3RyGWawZSCNcbGwa7jhSQPS8KsUupuzBla8PCo8+lz9W/JDJjmfRa2tw==
+  dependencies:
+    node-addon-api "^8.3.1"
+    node-gyp-build "^4.8.4"
+
 tree-sitter-java@^0.23.5:
   version "0.23.5"
   resolved "https://registry.yarnpkg.com/tree-sitter-java/-/tree-sitter-java-0.23.5.tgz#fb150fdaa9c852b3d71ba3144109008ac6a47ac2"
@@ -2964,10 +2957,10 @@ tree-sitter-python@^0.25.0:
     node-addon-api "^8.5.0"
     node-gyp-build "^4.8.4"
 
-tree-sitter-rust@^0.23.2:
-  version "0.23.3"
-  resolved "https://registry.yarnpkg.com/tree-sitter-rust/-/tree-sitter-rust-0.23.3.tgz#0ecd49788ba673dd01033204968cf1b1ecc429ab"
-  integrity sha512-uLdZJ1K26EuJTBMJlz1ltTlg7nJyAYThfouXgigf5ixKOasOL5wNrRCpuWTsl6rDcKlZK9UX+annFLqP/kchwQ==
+tree-sitter-rust@^0.24.0:
+  version "0.24.0"
+  resolved "https://registry.yarnpkg.com/tree-sitter-rust/-/tree-sitter-rust-0.24.0.tgz#efe9104052ae022e98d2cd30018587bd05ce01f3"
+  integrity sha512-NWemUDf629Tfc90Y0Z55zuwPCAHkLxWnMf2RznYu4iBkkrQl2o/CHGB7Cr52TyN5F1DAx8FmUnDtCy9iUkXZEQ==
   dependencies:
     node-addon-api "^8.2.2"
     node-gyp-build "^4.8.4"
@@ -3111,10 +3104,10 @@ walker@^1.0.8:
   dependencies:
     makeerror "1.0.12"
 
-web-tree-sitter@^0.26.11:
-  version "0.26.13"
-  resolved "https://registry.yarnpkg.com/web-tree-sitter/-/web-tree-sitter-0.26.13.tgz#6f0c677b1907f684a221a9d4347763aefc95a7b0"
-  integrity sha512-5bUZ7vbQ1kcondet96wzP974+JfCZDeQ7bTpacICm2nnvHpa5cO0ByRsoMcAhUP+743vpkb4m0BFlVSm+Ye9VA==
+web-tree-sitter@^0.27.2:
+  version "0.27.2"
+  resolved "https://registry.yarnpkg.com/web-tree-sitter/-/web-tree-sitter-0.27.2.tgz#2c47540b8929ac0d3f930bc22930989bef06b028"
+  integrity sha512-ZRo86GKI4aOSBAqOrPmCtriExI3xIzu1sNw/V6v3b4QGxrEmO19FGwbMNdyhw3MJLAZIw0xAV0oSpqX361eAyQ==
 
 which@^2.0.1:
   version "2.0.2"
@@ -3128,16 +3121,7 @@ wordwrap@^1.0.0:
   resolved "https://registry.yarnpkg.com/wordwrap/-/wordwrap-1.0.0.tgz#27584810891456a4171c8d0226441ade90cbcaeb"
   integrity sha512-gvVzJFlPycKc5dZN4yPkP8w7Dc37BtP1yczEneOb4uq34pXZcvrtRTmWV8W+Ume+XCxKgbjM+nevkyFPMybd4Q==
 
-"wrap-ansi-cjs@npm:wrap-ansi@^7.0.0":
-  version "7.0.0"
-  resolved "https://registry.yarnpkg.com/wrap-ansi/-/wrap-ansi-7.0.0.tgz#67e145cff510a6a6984bdf1152911d69d2eb9e43"
-  integrity sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==
-  dependencies:
-    ansi-styles "^4.0.0"
-    string-width "^4.1.0"
-    strip-ansi "^6.0.0"
-
-wrap-ansi@^7.0.0:
+"wrap-ansi-cjs@npm:wrap-ansi@^7.0.0", wrap-ansi@^7.0.0:
   version "7.0.0"
   resolved "https://registry.yarnpkg.com/wrap-ansi/-/wrap-ansi-7.0.0.tgz#67e145cff510a6a6984bdf1152911d69d2eb9e43"
   integrity sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==

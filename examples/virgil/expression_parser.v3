@@ -1,0 +1,146 @@
+// Arithmetic expression evaluator in Virgil
+//
+// Evaluates simple arithmetic expressions supporting +, -, *, and / operations.
+// Processes numbers and binary operators sequentially.
+//
+// @param expr the input arithmetic expression string (e.g. "12+34*2")
+// @return the integer evaluation result
+def evaluate_expression(expr: string) -> int {
+    if (expr.length == 0) return 0;
+    var i = 0;
+    var t = parse_int(expr, i);
+    var val = t.0;
+    i = t.1;
+
+    while (i < expr.length) {
+        var op = expr[i];
+        i++;
+        var t2 = parse_int(expr, i);
+        var rhs = t2.0;
+        i = t2.1;
+
+        if (op == '+') {
+            val = val + rhs;
+        } else if (op == '-') {
+            val = val - rhs;
+        } else if (op == '*') {
+            val = val * rhs;
+        } else if (op == '/') {
+            if (rhs != 0) val = val / rhs;
+        }
+    }
+
+    return val;
+}
+
+// Parses a consecutive sequence of ASCII decimal digits into an integer.
+//
+// @param s input string containing digits
+// @param start starting character offset in s
+// @return tuple of (parsed integer value, next unparsed character offset)
+def parse_int(s: string, start: int) -> (int, int) {
+    var val = 0;
+    var i = start;
+    while (i < s.length && is_digit(s[i])) {
+        val = val * 10 + (s[i] - '0');
+        i++;
+    }
+    return (val, i);
+}
+
+// Checks whether an ASCII character byte is a decimal digit ('0' through '9').
+//
+// @param c character byte to inspect
+// @return true if c is in ['0', '9'], false otherwise
+def is_digit(c: byte) -> bool {
+    return c >= '0' && c <= '9';
+}
+
+// User-provided input generator that produces syntactically valid arithmetic expression strings.
+//
+// @param prng pseudo-random number generator callable returning floats in [0.0, 1.0)
+// @return syntactically valid arithmetic expression string
+def evaluate_expressionGenerator(prng: () -> float) -> string {
+    var num_terms = int.truncf(prng() * 3.0f) + 1;
+    var ops = ['+', '-', '*', '/'];
+    var expr = "";
+    for (i = 0; i < num_terms; i++) {
+        var num = int.truncf(prng() * 50.0f) + 1;
+        var num_s = render_int(num);
+        if (i == 0) {
+            expr = num_s;
+        } else {
+            var op_idx = int.truncf(prng() * 4.0f) % 4;
+            var op_s = string.new(1);
+            op_s[0] = ops[op_idx];
+            expr = str_concat(str_concat(expr, op_s), num_s);
+        }
+    }
+    return expr;
+}
+
+// Input transformer that skips syntactically invalid expressions.
+//
+// @param expr the candidate arithmetic expression string
+// @return validated expression string
+def evaluate_expressionTransformer(expr: string) -> string {
+    NanofuzzRuntime.assume(is_valid_syntax(expr), "Expression must be syntactically valid");
+    return expr;
+}
+
+// Validates whether the given string conforms to valid sequential arithmetic syntax.
+def is_valid_syntax(expr: string) -> bool {
+    if (expr == null || expr.length == 0) return false;
+    var i = 0;
+    var t = parse_int(expr, i);
+    if (t.1 == i) return false;
+    i = t.1;
+    while (i < expr.length) {
+        var op = expr[i];
+        if (op != '+' && op != '-' && op != '*' && op != '/') return false;
+        i++;
+        var t2 = parse_int(expr, i);
+        if (t2.1 == i) return false;
+        i = t2.1;
+    }
+    return i == expr.length;
+}
+
+// Formats an integer value into its ASCII decimal string representation.
+def render_int(n: int) -> string {
+    if (n == 0) return "0";
+    var temp = Array<byte>.new(12);
+    var pos = 0;
+    var v = n;
+    var is_neg = false;
+    if (v < 0) {
+        is_neg = true;
+        v = 0 - v;
+    }
+    while (v > 0) {
+        temp[pos++] = byte.view('0' + (v % 10));
+        v = v / 10;
+    }
+    var len = if (is_neg, pos + 1, pos);
+    var res = string.new(len);
+    var rpos = 0;
+    if (is_neg) {
+        res[rpos++] = '-';
+    }
+    for (j = pos - 1; j >= 0; j--) {
+        res[rpos++] = temp[j];
+    }
+    return res;
+}
+
+// Concatenates two Virgil strings.
+def str_concat(a: string, b: string) -> string {
+    var res = string.new(a.length + b.length);
+    for (i = 0; i < a.length; i++) {
+        res[i] = a[i];
+    }
+    for (j = 0; j < b.length; j++) {
+        res[a.length + j] = b[j];
+    }
+    return res;
+}
