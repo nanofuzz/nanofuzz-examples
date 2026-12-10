@@ -1,4 +1,5 @@
 import { spawnSync } from "child_process";
+import { describe, expect, it, jest } from "@jest/globals";
 
 const TS_TARGETS = [
   "examples/typescript/circularbuffer.ts::testCircularBuffer",
@@ -147,7 +148,7 @@ function runAndAssertTarget(target: string): void {
 
   // Exit code 0: all generated tests passed
   // Exit code 1: tests ran and bug(s) detected (expected for buggy examples)
-  expect([0, 1]).toContain(res.status);
+  expect([0, 1] as (number | null)[]).toContain(res.status);
 
   // Verify target was recognized
   const [filePath, fnName] = target.split("::");
