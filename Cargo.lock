@@ -16,7 +16,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "nanofuzz-examples"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "nanofuzz-runtime",
  "serde",
@@ -25,9 +25,9 @@ dependencies = [
 
 [[package]]
 name = "nanofuzz-runtime"
-version = "0.4.1"
+version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "722f7c3b6a253a66a42cb862d7dc675e129978a8badd12a7db465c9da928acd3"
+checksum = "5cbca2953cc7e6b3c4a850bb44788ccadecd8e514529eb6050d287cdf462ed90"
 dependencies = [
  "serde",
  "serde_json",

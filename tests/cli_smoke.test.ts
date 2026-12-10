@@ -1,5 +1,6 @@
 /// <reference types="jest" />
 import { spawnSync } from "child_process";
+import { describe, expect, it, jest } from "@jest/globals";
 
 const TS_TARGETS = [
   "examples/typescript/circularbuffer.ts::testCircularBuffer",
@@ -73,6 +74,15 @@ const VIRGIL_TARGETS = [
   "examples/virgil/min_stack.v3::test_min_stack",
 ];
 
+const GO_TARGETS = [
+  "examples/go/circular_buffer.go::TestCircularBuffer",
+  "examples/go/expression_parser.go::EvaluateExpression",
+  "examples/go/identity_matrix.go::Identity",
+  "examples/go/levenshtein.go::Levenshtein",
+  "examples/go/lru_cache.go::TestLRUCache",
+  "examples/go/min_stack.go::TestMinStack",
+];
+
 const TUTORIAL_TARGETS = ["tutorial/tutorial.ts::findMedianSortedArrays"];
 
 describe("NaNofuzz CLI smoke tests", () => {
@@ -122,6 +132,12 @@ describe("NaNofuzz CLI smoke tests", () => {
     );
   });
 
+  describe("Go examples", () => {
+    it.each(GO_TARGETS)("tests %s", (target) => {
+      runAndAssertTarget(target);
+    });
+  });
+
   describe("Tutorial examples", () => {
     it.each(TUTORIAL_TARGETS)("tests %s", (target) => {
       runAndAssertTarget(target);
@@ -152,7 +168,7 @@ function runAndAssertTarget(target: string): void {
 
   // Exit code 0: all generated tests passed
   // Exit code 1: tests ran and bug(s) detected (expected for buggy examples)
-  expect([0, 1]).toContain(res.status);
+  expect([0, 1] as (number | null)[]).toContain(res.status);
 
   // Verify target was recognized
   const [filePath, fnName] = target.split("::");
