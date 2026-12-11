@@ -22,22 +22,40 @@ let identity (n : int) : int array array =
     done;
     matrix
 
-let identity_validator (r : Nanofuzz_runtime.fuzz_test_result) : validator_result =
+(**
+ * Validates that an identity matrix has 1s on the main diagonal and 0s elsewhere.
+ *
+ * @param r Fuzz test execution result containing input dimension and output matrix
+ * @returns Pass if valid identity matrix, Fail otherwise
+ *)
+let identity_validator (r : fuzz_test_result) : validator_result =
+  if r.timeout || r.exception_ then Fail
+  else
   match Nanofuzz_runtime.get_out r with
   | `List rows ->
     let len = List.length rows in
-    let valid =
-      List.mapi (fun i row ->
-        match row with
-        | `List cols ->
-          List.length cols = len &&
-          List.mapi (fun j col ->
-            match col with
-            | `Int v -> if i = j then v = 1 else v = 0
-            | _ -> false
-          ) cols |> List.for_all (fun x -> x)
-        | _ -> false
-      ) rows |> List.for_all (fun x -> x)
+    let n =
+      match Nanofuzz_runtime.get_in 0 r with
+      | Some (`Int n) -> n
+      | _ -> len
     in
-    if valid then Pass else Fail
-  | _ -> Fail
+    assert_true ~message:(Printf.sprintf "Matrix row count %d != expected %d" len n) (len = n);
+    List.iteri (fun i row ->
+      match row with
+      | `List cols ->
+        assert_true ~message:(Printf.sprintf "Row %d length %d != expected %d" i (List.length cols) len) (List.length cols = len);
+        List.iteri (fun j col ->
+          match col with
+          | `Int v ->
+            if i = j then
+              assert_true ~message:(Printf.sprintf "Diagonal element at (%d,%d) was %d, expected 1" i j v) (v = 1)
+            else
+              assert_true ~message:(Printf.sprintf "Off-diagonal element at (%d,%d) was %d, expected 0" i j v) (v = 0)
+          | _ -> assert_true ~message:"Element is not an int" false
+        ) cols
+      | _ -> assert_true ~message:"Row is not a list" false
+    ) rows;
+    Pass
+  | _ ->
+    assert_true ~message:"Output is not a list" false;
+    Fail

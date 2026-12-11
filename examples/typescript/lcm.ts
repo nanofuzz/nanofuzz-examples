@@ -1,4 +1,4 @@
-import { FuzzTestResult } from "@nanofuzz/runtime";
+import { assert, FuzzTestResult } from "@nanofuzz/runtime";
 /**
  * Adapted from: https://rosettacode.org/wiki/Least_common_multiple#TypeScript
  *
@@ -31,11 +31,22 @@ export function lcm(m: number, n: number): number {
   }
 }
 
-export function lcmValidator(r: FuzzTestResult): boolean {
+/**
+ * Validates that the returned LCM is non-negative and divisible by both inputs.
+ *
+ * @param r - Fuzz test execution result containing input integers and LCM output
+ * @returns "pass" if output satisfies LCM property invariants, "fail" otherwise
+ */
+export function lcmValidator(r: FuzzTestResult): "pass" | "fail" | "unknown" {
+  if (r.timeout || r.exception) return "fail";
   const [m, n] = r.in;
   const output: number = r.out;
-  if (output === 0) {
-    return m === 0 || n === 0;
+  if (m === 0 || n === 0) {
+    assert(output === 0, `LCM of 0 must be 0, got ${output}`);
+    return "pass";
   }
-  return output > 0;
+  assert(output > 0, `LCM of non-zero numbers must be positive, got ${output}`);
+  assert(output % m === 0, `LCM ${output} must be divisible by ${m}`);
+  assert(output % n === 0, `LCM ${output} must be divisible by ${n}`);
+  return "pass";
 }

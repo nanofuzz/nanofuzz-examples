@@ -1,4 +1,4 @@
-import assert from "assert";
+import { assert } from "@nanofuzz/runtime";
 
 /**
  * Test harness verifying that MinStack maintains all invariants across

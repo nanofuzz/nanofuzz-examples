@@ -1,4 +1,4 @@
-import { FuzzTestResult } from "@nanofuzz/runtime";
+import { assert, FuzzTestResult } from "@nanofuzz/runtime";
 
 // Weights and numerals
 const weightsSymbols: [number, string][] = [
@@ -89,18 +89,51 @@ export function toRoman(n: number): string {
   return roman;
 }
 
-export function decodeRoman_length(r: FuzzTestResult): boolean {
+/**
+ * Validates that the numeric value of a Roman numeral string is at least as large as the string length.
+ *
+ * @param r - Fuzz test execution result containing input roman string and decoded integer
+ * @returns "pass" if num >= str.length, "fail" otherwise
+ */
+export function decodeRoman_length(
+  r: FuzzTestResult
+): "pass" | "fail" | "unknown" {
+  if (r.timeout || r.exception) return "fail";
   const output: number = r.out;
   // decodeRoman(): Value of num >= length of roman numeral str
   const str = r.in[0];
   const num = output;
-  return num >= str.length;
+  assert(
+    typeof num === "number",
+    `output must be a number, got ${typeof output}`
+  );
+  assert(
+    num >= str.length,
+    `num ${num} must be >= length of roman numeral str ${str.length}`
+  );
+  return "pass";
 }
 
-export function toRoman_roundtrip(r: FuzzTestResult): boolean {
+/**
+ * Validates that encoding an integer to Roman numerals and decoding it back produces the original integer.
+ *
+ * @param r - Fuzz test execution result containing input integer and encoded Roman numeral string
+ * @returns "pass" if roundtrip equals original integer, "fail" otherwise
+ */
+export function toRoman_roundtrip(
+  r: FuzzTestResult
+): "pass" | "fail" | "unknown" {
+  if (r.timeout || r.exception) return "fail";
   const output: string = r.out;
   // Check that decodeRoman(toRoman(x)) === x
-  // Note: failures could indicate a problem in either
-  // toRoman or decodeRoman!
-  return decodeRoman(r.out) === r.in[0];
+  assert(
+    typeof output === "string",
+    `output must be a string, got ${typeof output}`
+  );
+  const roundtrip = decodeRoman(output);
+  assert(
+    roundtrip === r.in[0],
+    `round-trip decodeRoman("${output}") = ${roundtrip} != expected ${r.in[0]}`
+  );
+  return "pass";
 }

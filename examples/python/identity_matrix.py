@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Literal
 from nanofuzz_runtime import FuzzTestResult
 
 
@@ -29,18 +29,21 @@ def identity(n: int) -> List[List[int]]:
     return matrix
 
 
-def identity_validator(r: FuzzTestResult) -> bool:
+def identity_validator(r: FuzzTestResult) -> Literal["pass", "fail", "unknown"]:
     """Validate that the matrix is an identity matrix."""
+    if r.get("timeout") or r.get("exception"):
+        return "fail"
     output = r.get("out")
-    if not isinstance(output, list) or len(output) == 0:
-        return False
-    n = len(output)
+    n = r["in"][0]
+    assert isinstance(output, list), f"Matrix output must be a list, got {type(output)}"
+    assert len(output) == n, f"Matrix row count {len(output)} != expected {n}"
     for i in range(n):
-        if not isinstance(output[i], list) or len(output[i]) != n:
-            return False
+        row = output[i]
+        assert isinstance(row, list), f"Row {i} must be a list, got {type(row)}"
+        assert len(row) == n, f"Row {i} length {len(row)} != expected {n}"
         for j in range(n):
-            if i == j and output[i][j] != 1:
-                return False
-            if i != j and output[i][j] != 0:
-                return False
-    return True
+            if i == j:
+                assert row[j] == 1, f"Diagonal element at ({i},{j}) was {row[j]}, expected 1"
+            else:
+                assert row[j] == 0, f"Off-diagonal element at ({i},{j}) was {row[j]}, expected 0"
+    return "pass"

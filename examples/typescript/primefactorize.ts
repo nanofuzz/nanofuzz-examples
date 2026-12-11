@@ -1,4 +1,4 @@
-import { FuzzTestResult } from "@nanofuzz/runtime";
+import { assert, FuzzTestResult } from "@nanofuzz/runtime";
 /**
  * Adapted from: https://rosettacode.org/wiki/Prime_decomposition?diff=prev&oldid=56106#
  *
@@ -65,23 +65,42 @@ function isPrime(n: number) {
   return true;
 }
 
-export function primeFactorizeReverse(r: FuzzTestResult): boolean {
+/**
+ * Validates that multiplying the factor list reconstructs the original input number.
+ *
+ * @param r - Fuzz test execution result containing input number and prime factor list
+ * @returns "pass" if product equals input, "fail" otherwise
+ */
+export function primeFactorizeReverse(
+  r: FuzzTestResult
+): "pass" | "fail" | "unknown" {
+  if (r.timeout || r.exception) return "fail";
   const output: number[] = r.out;
+  assert(Array.isArray(output), "output must be an array of factors");
   // Multiplies to original number
   let prod = 1;
   for (let i = 0; i < output.length; ++i) {
     prod *= output[i];
   }
-  return prod === r.in[0];
+  assert(prod === r.in[0], `factors product ${prod} != original number ${r.in[0]}`);
+  return "pass";
 }
 
-export function primeFactorizeAllPrimeOutputs(r: FuzzTestResult): boolean {
+/**
+ * Validates that every number in the factorized output list is prime.
+ *
+ * @param r - Fuzz test execution result containing input number and prime factor list
+ * @returns "pass" if all factors are prime, "fail" otherwise
+ */
+export function primeFactorizeAllPrimeOutputs(
+  r: FuzzTestResult
+): "pass" | "fail" | "unknown" {
+  if (r.timeout || r.exception) return "fail";
   const output: number[] = r.out;
+  assert(Array.isArray(output), "output must be an array of factors");
   // All numbers in output are prime
-  for (let i = 0; i < r.out.length; ++i) {
-    if (!isPrime(output[i])) {
-      return false;
-    }
+  for (let i = 0; i < output.length; ++i) {
+    assert(isPrime(output[i]), `element ${output[i]} at index ${i} is not prime`);
   }
-  return true;
+  return "pass";
 }

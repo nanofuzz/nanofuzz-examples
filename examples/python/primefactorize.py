@@ -1,3 +1,4 @@
+from typing import Literal
 from nanofuzz_runtime import FuzzTestResult
 
 
@@ -18,9 +19,14 @@ def prime_factorize(n: int) -> list[int]:
     return factors
 
 
-def prime_factorize_reverse(result: FuzzTestResult) -> bool:
+def prime_factorize_reverse(
+    result: FuzzTestResult,
+) -> Literal["pass", "fail", "unknown"]:
     """Check that multiplying the factors reconstructs the input."""
+    if result.get("timeout") or result.get("exception"):
+        return "fail"
     product = 1
     for factor in result["out"]:
         product *= factor
-    return product == result["in"][0]
+    assert product == result["in"][0], f"Factors product {product} != original number {result['in'][0]}"
+    return "pass"

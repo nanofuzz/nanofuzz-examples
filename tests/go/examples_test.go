@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	goexamples "github.com/nanofuzz/nanofuzz-examples/examples/go"
-	runtime "github.com/nanofuzz/runtime"
+	nanofuzz "github.com/nanofuzz/runtime"
 )
 
 func TestCircularBuffer(t *testing.T) {
@@ -146,8 +146,8 @@ func TestExpressionParser(t *testing.T) {
 		if r == nil {
 			t.Fatal("expected panic for invalid syntax")
 		}
-		if _, ok := r.(runtime.UnsatisfiedAssumptionError); !ok {
-			if _, okPtr := r.(*runtime.UnsatisfiedAssumptionError); !okPtr {
+		if _, ok := r.(nanofuzz.UnsatisfiedAssumptionError); !ok {
+			if _, okPtr := r.(*nanofuzz.UnsatisfiedAssumptionError); !okPtr {
 				t.Fatalf("expected UnsatisfiedAssumptionError, got %T", r)
 			}
 		}

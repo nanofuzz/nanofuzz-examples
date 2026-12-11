@@ -2,8 +2,6 @@ package goexamples
 
 import (
 	"strings"
-
-	runtime "github.com/nanofuzz/runtime"
 )
 
 // TestMinStack is a test harness verifying that MinStack maintains all invariants across operations.
@@ -104,7 +102,6 @@ func TestMinStack(operations []StackOp) bool {
 //
 // Returns a slice of stack operations.
 func TestMinStackGenerator(prng func() float64) ([]StackOp, bool) {
-	runtime.Assume(prng != nil)
 	opCount := int(prng()*10.0) + 1
 	opNames := []string{"push", "pop", "top", "min", "clear"}
 	ops := make([]StackOp, opCount)

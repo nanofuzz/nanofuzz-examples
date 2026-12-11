@@ -1,3 +1,4 @@
+import com.nanofuzz.runtime.Assert;
 import com.nanofuzz.runtime.FuzzTestResult;
 import com.nanofuzz.runtime.ValidatorResult;
 
@@ -15,6 +16,12 @@ import com.nanofuzz.runtime.ValidatorResult;
  */
 public class IdentityMatrix {
 
+  /**
+   * Returns an identity matrix of n x n size.
+   *
+   * @param n finite integer >= 1
+   * @return int[n][n] identity matrix of n x n size
+   */
   public static int[][] identity(int n) {
     if (n <= 0) {
       return new int[0][0];
@@ -32,17 +39,28 @@ public class IdentityMatrix {
     return matrix;
   } // fn: identity
 
+  /**
+   * Validates that an identity matrix has 1s on the main diagonal and 0s elsewhere.
+   *
+   * @param r execution result containing input dimension and output matrix
+   * @return ValidatorResult.PASS if valid identity matrix, ValidatorResult.FAIL otherwise
+   */
   public static ValidatorResult identityValidator(FuzzTestResult r) {
-    int[][] output = r.getOut();
-    if (output == null) {
+    if (r.isTimeout() || r.isException()) {
       return ValidatorResult.FAIL;
     }
-    for (int i = 0; i < output.length; i++) {
-      for (int j = 0; j < output[i].length; j++) {
-        if (i == j && output[i][j] != 1)
-          return ValidatorResult.FAIL;
-        if (i != j && output[i][j] != 0)
-          return ValidatorResult.FAIL;
+    int[][] output = r.getOut();
+    Assert.that(output != null, "matrix output is null");
+    int n = r.getIn(0);
+    Assert.that(output.length == n, "matrix row count " + output.length + " != expected " + n);
+    for (int i = 0; i < n; i++) {
+      Assert.that(output[i] != null && output[i].length == n, "row " + i + " length != expected " + n);
+      for (int j = 0; j < n; j++) {
+        if (i == j) {
+          Assert.that(output[i][j] == 1, "diagonal element at (" + i + "," + j + ") was " + output[i][j] + ", expected 1");
+        } else {
+          Assert.that(output[i][j] == 0, "off-diagonal element at (" + i + "," + j + ") was " + output[i][j] + ", expected 0");
+        }
       }
     }
     return ValidatorResult.PASS;

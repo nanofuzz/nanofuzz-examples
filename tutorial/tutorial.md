@@ -84,8 +84,11 @@ Let's count the number of values smaller than or larger than the median.
 2. Copy and paste the following code into the body of your function:
 
 ```TypeScript
-export function findMedianSortedArraysValidator1(r: FuzzTestResult): boolean {
+export function findMedianSortedArraysValidator1(
+  r: FuzzTestResult
+): "pass" | "fail" | "unknown" {
   /* BEGIN copying/pasting here: */
+  if (r.timeout || r.exception) return "fail";
   // Number of smaller vals == number of larger vals
   let numSmaller = 0, numLarger = 0, numEqual = 0;
   const concatArray = r.in[0].concat(r.in[1]);
@@ -93,13 +96,15 @@ export function findMedianSortedArraysValidator1(r: FuzzTestResult): boolean {
     if (e < r.out) ++numSmaller;
     else if (e > r.out) ++numLarger;
     else ++numEqual;
-  })
-  if (numSmaller === numLarger){
-    return true;
+  });
+  if (numSmaller === numLarger) {
+    return "pass";
   } else {
     // Means there are value(s) in the array equal to median. Don't count the median itself (numEqual-1).
-    return (numEqual-1+numSmaller === numLarger ||
-            numEqual-1+numLarger === numSmaller);
+    const valid =
+      numEqual - 1 + numSmaller === numLarger ||
+      numEqual - 1 + numLarger === numSmaller;
+    return valid ? "pass" : "fail";
   }
   /* END copying/pasting here */
 }

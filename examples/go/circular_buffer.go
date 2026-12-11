@@ -2,8 +2,6 @@ package goexamples
 
 import (
 	"strings"
-
-	runtime "github.com/nanofuzz/runtime"
 )
 
 // TestCircularBuffer is a test harness verifying that CircularBuffer maintains all invariants across operations.
@@ -96,7 +94,6 @@ func TestCircularBuffer(capacity int, operations []Op) bool {
 //
 // Returns an initial buffer capacity and a sequence of operations.
 func TestCircularBufferGenerator(prng func() float64) (int, []Op, bool) {
-	runtime.Assume(prng != nil)
 	cap := int(prng()*8.0) + 1
 	opCount := int(prng()*10.0) + 1
 	opNames := []string{"push", "pop", "peek", "clear"}

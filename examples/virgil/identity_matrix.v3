@@ -23,6 +23,7 @@ def identity(n: int) -> Array<Array<int>> {
 // @param r single fuzz execution result
 // @return true if output satisfies property invariants, false otherwise
 def identityValidator(r: FuzzTestResult) -> bool {
+    if (r.is_timeout() || r.is_exception()) return false;
     var outStr = r.get_out_string();
     return outStr.length > 0;
 }

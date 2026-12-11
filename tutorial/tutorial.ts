@@ -1,4 +1,4 @@
-import { FuzzTestResult } from "@nanofuzz/runtime";
+import { assert, FuzzTestResult } from "@nanofuzz/runtime";
 /**
  * Adapted from: https://leetcode.com/problems/median-of-two-sorted-arrays/solutions/828509/my-typescript-solution-efficient/
  * 
@@ -41,10 +41,17 @@ export function findMedianSortedArrays(nums1: number[], nums2: number[]): number
   }
 };
 
-export function findMedianSortedArraysValidator(r: FuzzTestResult): boolean {
+export function findMedianSortedArraysValidator(
+  r: FuzzTestResult
+): "pass" | "fail" | "unknown" {
+  if (r.timeout || r.exception) return "fail";
   // Median is between min and max val in arrays
   const concatArray = r.in[0].concat(r.in[1]);
   const min = Math.min(...concatArray);
   const max = Math.max(...concatArray);
-  return (r.out >= min && r.out <= max);
+  assert(
+    r.out >= min && r.out <= max,
+    `Median ${r.out} must be between min ${min} and max ${max}`
+  );
+  return "pass";
 }

@@ -13,6 +13,13 @@
  */
 public class Levenshtein {
 
+  /**
+   * Computes the Levenshtein distance between two strings.
+   *
+   * @param a the original string
+   * @param b the final string after editing a
+   * @return the number of edits needed to transform a to b
+   */
   public static int levenshtein(String a, String b) {
     if (a == null || b == null) {
       return 0;

@@ -1,4 +1,4 @@
-import { FuzzTestResult } from "@nanofuzz/runtime";
+import { assert, FuzzTestResult } from "@nanofuzz/runtime";
 /**
  * Adapted from: https://runjs.app/blog/equations-that-changed-the-world-rewritten-in-javascript
  *
@@ -33,13 +33,35 @@ export function normalDistributionPDF(x: number, mu: number, sigma: number) {
   return (1 / (sigma * sqrtTwoPi)) * Math.exp(exponent);
 }
 
-export function normalDistributionPDFValidator(r: FuzzTestResult): boolean {
+/**
+ * Validates that normal distribution PDF height does not exceed 1.
+ *
+ * @param r - Fuzz test execution result containing input coordinates and PDF output
+ * @returns "pass" if height <= 1, "fail" otherwise
+ */
+export function normalDistributionPDFValidator(
+  r: FuzzTestResult
+): "pass" | "fail" | "unknown" {
+  if (r.timeout || r.exception) return "fail";
   // Height of bell curve is not greater than 1
-  return !(r.out > 1);
+  assert(
+    r.out <= 1,
+    `Height of bell curve ${r.out} must not be greater than 1`
+  );
+  return "pass";
 }
 
-export function normalDistributionPDFValidator1(r: FuzzTestResult): boolean {
+/**
+ * Validates that the probability density is strictly positive everywhere.
+ *
+ * @param r - Fuzz test execution result containing input coordinates and PDF output
+ * @returns "pass" if output > 0, "fail" otherwise
+ */
+export function normalDistributionPDFValidator1(
+  r: FuzzTestResult
+): "pass" | "fail" | "unknown" {
+  if (r.timeout || r.exception) return "fail";
   // Array of inputs: r.in   Output: r.out
-  // return false; // <-- Unexpected; failed
-  return r.out > 0;
+  assert(r.out > 0, `Probability density ${r.out} must be strictly positive`);
+  return "pass";
 }
